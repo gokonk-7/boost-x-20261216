@@ -57,6 +57,15 @@ for (let i = 1; i < postIds.length; i++) {
   }
 }
 
+// Every listed post was made inside the bounty window, so its id sits
+// above the pool's floor post (2130763312912814529); an older id would
+// be a post from before this bounty opened, never an entry post.
+const floorPostId = 2130763312912814529n;
+if (!postIds.every((id) => id > floorPostId)) {
+  console.error('POSTS.json names a post at or below the pool floor post');
+  process.exit(1);
+}
+
 try {
   copyFileSync(join(botDir, 'POSTS.json'), join(outputDir, 'POSTS.json'));
 } catch (err) {
