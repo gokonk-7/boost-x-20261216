@@ -1,0 +1,10 @@
+kit/
+kit.tar.gz
+competition.json
+requirements.json
+pool.json
+post_one.py
+prompt.txt
+transcripts.tar.gz
+usage.jsonl
+out/
